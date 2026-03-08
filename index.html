@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Population Dashboard 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <main class="dashboard">
+    <section class="hero card">
+      <p class="eyebrow">LinkedIn-Ready Live Dashboard</p>
+      <h1>Visualizing The World&apos;s 8.2B Population</h1>
+      <p class="muted">
+        Inspired by Visual Capitalist&apos;s January 25, 2026 feature and based on UN WPP 2024 medium projections.
+        Explore top countries, continent shifts, and long-run demographic momentum through 2100.
+      </p>
+      <div class="hero-meta">
+        <span id="liveStamp">Live update: --</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi card">
+        <p class="kpi-label">World Population (Selected Year)</p>
+        <h2 id="kpiWorld">--</h2>
+      </article>
+      <article class="kpi card">
+        <p class="kpi-label">Increase Since 2022</p>
+        <h2 id="kpiGrowth">--</h2>
+      </article>
+      <article class="kpi card">
+        <p class="kpi-label">Top 5 Share of World</p>
+        <h2 id="kpiTop5">--</h2>
+      </article>
+      <article class="kpi card">
+        <p class="kpi-label">Fastest 2025-2100 Gain</p>
+        <h2 id="kpiFastest">--</h2>
+      </article>
+    </section>
+
+    <section class="controls card">
+      <div class="control-row">
+        <label for="yearSelect">Year</label>
+        <select id="yearSelect">
+          <option value="2025">2025</option>
+          <option value="2050">2050</option>
+          <option value="2075">2075</option>
+          <option value="2100">2100</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <label for="topNRange">Top Countries: <strong id="topNValue">20</strong></label>
+        <input id="topNRange" type="range" min="10" max="50" value="20" step="1" />
+      </div>
+      <div class="control-row">
+        <label for="countrySelect">Projection Focus Country</label>
+        <select id="countrySelect"></select>
+      </div>
+      <div class="control-row">
+        <label for="searchInput">Search in Top 50 Table</label>
+        <input id="searchInput" type="text" placeholder="Type a country..." />
+      </div>
+    </section>
+
+    <section class="viz-grid">
+      <article class="card chart-card">
+        <div class="card-head">
+          <h3>Country Ranking Snapshot</h3>
+          <p id="barChartLabel" class="muted">Top 20 countries in 2025</p>
+        </div>
+        <div id="barChart" class="chart-area"></div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-head">
+          <h3>Country Projection Path</h3>
+          <p id="lineChartLabel" class="muted">2025 to 2100 outlook</p>
+        </div>
+        <div id="lineChart" class="chart-area"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Continental Shift (Millions)</h3>
+        <p class="muted">How population concentration changes across regions by 2100</p>
+      </div>
+      <div id="continentCards" class="continent-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Top 50 Countries Dashboard Table</h3>
+        <p class="muted">Click column headers to sort.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="countryTable">
+          <thead>
+            <tr>
+              <th data-sort="rank2025">Rank</th>
+              <th data-sort="country">Country</th>
+              <th data-sort="2025">2025</th>
+              <th data-sort="2050">2050</th>
+              <th data-sort="2075">2075</th>
+              <th data-sort="2100">2100</th>
+              <th data-sort="delta2050">Delta 25-50</th>
+              <th data-sort="delta2100">Delta 25-100</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="insights-grid">
+      <article class="card insight">
+        <h3>Post Insight 1</h3>
+        <p>The world crossed <strong>8.2 billion</strong> people in 2025, up from 8.0 billion in 2022.</p>
+      </article>
+      <article class="card insight">
+        <h3>Post Insight 2</h3>
+        <p>India drove roughly <strong>one-quarter of global growth</strong> and sits near 1.5 billion people.</p>
+      </article>
+      <article class="card insight">
+        <h3>Post Insight 3</h3>
+        <p>China&apos;s population declined after 2022, while Nigeria continues to accelerate and is projected to pass the U.S. by 2050.</p>
+      </article>
+      <article class="card insight">
+        <h3>Post Insight 4</h3>
+        <p>Europe&apos;s aging pressure is visible: Italy and Greece have among the world&apos;s oldest median ages, with shrinking populations.</p>
+      </article>
+    </section>
+
+    <footer class="card footer">
+      <p><strong>Sources:</strong> Visual Capitalist (Jan 25, 2026) and UN World Population Prospects 2024 medium scenario via INED tables.</p>
+      <p class="muted">Values are in millions and primarily rounded for dashboard readability.</p>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
